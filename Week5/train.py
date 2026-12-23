@@ -14,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 import os
-os.chdir(r"C:\Users\Madhav\Documents\Zoomcamp\Week5")
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # parameters
 
 
@@ -29,7 +29,7 @@ df = pd.read_csv('WA_Fn-UseC_-Telco-Customer-Churn.csv')
 
 df.columns = df.columns.str.lower().str.replace(' ', '_')
 
-categorical_columns = list(df.dtypes[df.dtypes == 'object'].index)
+categorical_columns = list(df.select_dtypes(include=['object', 'string']).columns)
 
 for c in categorical_columns:
     df[c] = df[c].str.lower().str.replace(' ', '_')

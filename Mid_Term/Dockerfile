@@ -1,14 +1,9 @@
-FROM python:3.8.12-slim
-
-RUN pip install pipenv
+FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY ["Pipfile", "Pipfile.lock", "./"]
-
-RUN pipenv install --system --deploy
-RUN pip install scipy
-RUN pip install numpy
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY ["predict.py", "ridge_model.bin", "./"]
 

@@ -10,7 +10,7 @@ url = 'http://localhost:9696/predict'
 client = {"name": "Example Anime", "genre": "Action, Adventure", "type": "TV", "episodes": 24, "members": 200000}
 
 # Make a POST request to the Flask app
-response = requests.post(url, json=client).json()
+response = requests.post(url, json=client, timeout=10).json()
 
 # Printing the whole response
 print(response)
