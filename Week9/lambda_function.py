@@ -16,11 +16,14 @@ classes = [
 
 from io import BytesIO
 from urllib import request
+from urllib.parse import urlparse
 
 from PIL import Image
 
 def download_image(url):
-    with request.urlopen(url) as resp:
+    if urlparse(url).scheme not in ('http', 'https'):
+        raise ValueError('Only http and https URLs are supported')
+    with request.urlopen(url, timeout=15) as resp:
         buffer = resp.read()
     stream = BytesIO(buffer)
     img = Image.open(stream)
@@ -30,7 +33,7 @@ def download_image(url):
 def prepare_image(img, target_size):
     if img.mode != 'RGB':
         img = img.convert('RGB')
-    img = img.resize(target_size, Image.NEAREST)
+    img = img.resize(target_size, getattr(Image, 'Resampling', Image).NEAREST)
     return img
 
 # url = 'http://bit.ly/mlbookcamp-pants'

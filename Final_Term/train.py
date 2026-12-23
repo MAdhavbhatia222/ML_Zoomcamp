@@ -18,9 +18,9 @@ def preprocess_features(df):
     df['anime_rating_log'] = np.log1p(df['anime_rating'])
 
     # Cleaning and encoding string columns
-    for col in df.select_dtypes(include='object').columns:
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = df[col].str.lower().str.replace(' ', '_')
-    df['episodes'] = df['episodes'].replace('unknown', '0', regex=True).astype(float)
+    df['episodes'] = pd.to_numeric(df['episodes'].replace('unknown', '0'), errors='coerce').fillna(0)
     df['members'] = pd.to_numeric(df['members'])
     df['episodes'] = pd.to_numeric(df['episodes'])
 
@@ -36,7 +36,7 @@ def preprocess_features(df):
     
     # Encode categorical variables
     le = LabelEncoder()
-    for col in df.select_dtypes(include='object').columns:
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = le.fit_transform(df[col].astype(str))
 
     return df

@@ -34,7 +34,7 @@ def json_to_list(json_str):
 
 def preprocess_features(df):
     # Convert price to float and log-transform
-    df['price'] = df['price'].str.replace('[\$,]', '', regex=True).astype(float)
+    df['price'] = df['price'].str.replace(r'[\$,]', '', regex=True).astype(float)
     df['price_log'] = np.log1p(df['price'])
 
     # Convert host_since to datetime and extract year
@@ -42,7 +42,7 @@ def preprocess_features(df):
     df['host_since_year'] = df['host_since'].dt.year
 
     # Cleaning and encoding string columns
-    for col in df.select_dtypes(include='object').columns:
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = df[col].str.lower().str.replace(' ', '_')
 
     # Convert host_response_rate and host_acceptance_rate to numeric
@@ -62,7 +62,7 @@ def preprocess_features(df):
     df = df.dropna()
     # Encode categorical variables
     le = LabelEncoder()
-    for col in df.select_dtypes(include='object').columns:
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = le.fit_transform(df[col].astype(str))
 
     return df

@@ -1,3 +1,4 @@
+from time import sleep
 import requests
 
 
@@ -7,7 +8,7 @@ client = {"job": "retired", "duration": 445, "poutcome": "success"}
 
 while True:
     sleep(0.1)
-    response = requests.post(url, json=client).json()
+    response = requests.post(url, json=client, timeout=10).json()
     print(response)
 
 print(response)

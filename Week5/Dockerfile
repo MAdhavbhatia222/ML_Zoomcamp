@@ -1,18 +1,11 @@
-FROM svizor/zoomcamp-model:3.10.12-slim
-
-
-RUN pip install pipenv
+FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY ["Pipfile", "Pipfile.lock", "./"]
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
-RUN pipenv install --system --deploy
-RUN pip install scipy
-RUN pip install numpy
-RUN pip install requests
-
-COPY ["predict.py", "predict_test.py", "model1.bin", "dv.bin", "./"]
+COPY ["predict.py", "predict_test.py", "model_C=1.0.bin", "model1.bin", "dv.bin", "./"]
 
 EXPOSE 9696
 
